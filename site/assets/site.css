@@ -441,6 +441,15 @@ header .go-live{display:flex;align-items:center;gap:7px;font:bold 13px Arial;col
 .orb-trace i:last-child{inset:22% 2%;border-color:#9bc7ff2b}
 .race-mark{position:absolute;z-index:-1;bottom:21%;right:8%;color:var(--foil);width:clamp(135px,14vw,280px);transform:rotate(-10deg);filter:drop-shadow(0 3px 12px #06132a66)}
 .race-mark>*{width:100%}
+.matches.pending{min-height:clamp(420px,66svh,850px)}
+.matches.pending .race-body{padding-bottom:0}
+.matches.pending .race-body h3{font-size:clamp(18px,1.55vw,30px);font-weight:500;letter-spacing:.08em;color:var(--light)}
+.matches.pending .match-actions{margin-top:clamp(26px,4svh,52px)}
+@media(max-width:720px){
+ .matches.pending{min-height:0;padding-bottom:36px}
+ .matches.pending .race-mark{max-width:100px;right:4vw}
+ .matches.pending .race-body h2{font-size:min(15vw,74px);margin-top:calc(var(--photo) - 68px)}
+}
 .race-body{width:58%;position:relative;padding-bottom:3svh;margin-block:auto}
 .race-tag{display:flex;align-items:center;gap:11px;font-weight:bold;letter-spacing:.12em;font-size:clamp(16px,1.2vw,22px)}
 .race-tag span{color:var(--foil);font:normal 1.6em/1 Arial}
