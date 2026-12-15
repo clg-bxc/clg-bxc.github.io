@@ -621,7 +621,8 @@ header.pinned .tools .weibo{color:white}
 .wish-meta small{font-size:11px;border:1px solid #ffda9352;border-radius:13px;padding:3px 9px;margin-left:auto;font-weight:400}
 .wish-text{animation:letter-open .42s ease-out;user-select:text}
 @keyframes letter-open{from{opacity:0;transform:translateY(6px)}}
-.wish-text p{font-size:clamp(16px,1.24vw,21px);color:#fff;line-height:1.9;letter-spacing:.055em;overflow-wrap:anywhere;margin:21px 0 25px;max-height:min(25svh,220px);overflow:auto;white-space:pre-line;scrollbar-width:thin}
+.wish-text p{font-size:clamp(16px,1.24vw,21px);color:#fff;line-height:1.9;letter-spacing:.055em;overflow-wrap:anywhere;margin:21px 0 25px;max-height:clamp(200px,35svh,320px);overflow-y:auto;white-space:pre-line;scrollbar-width:none}
+.wish-text p::-webkit-scrollbar{display:none}
 .wish-text b,.wish-text time{display:block}
 .wish-text b{font-size:14px;font-weight:500;overflow-wrap:anywhere;padding-right:83px}
 .wish-text time,.wish-row time{font-size:11px;color:#a9bddf;margin-top:6px;letter-spacing:.09em}
@@ -740,9 +741,9 @@ header.pinned .tools .weibo{color:white}
  .wish-total strong{font-size:16px}
  .wish-mine{font-size:13px;gap:3px;margin:-10px 0 -10px 9px}
  .wish-mine:before{margin-right:6px}
- .wish-letter{left:50%;top:59%;width:min(82%,350px);padding:19px 20px 18px}
+ .wish-letter{left:50%;top:62%;width:min(82%,350px);padding:19px 20px 18px}
  .wish-meta{font-size:12px}
- .wish-text p{font-size:15px;line-height:1.7;max-height:15svh;margin:13px 0 16px}
+ .wish-text p{font-size:15px;line-height:1.7;max-height:clamp(100px,calc(50svh - 210px),200px);margin:13px 0 16px}
  .wish-text b{font-size:13px}
  .wish-tools{gap:0;bottom:1%}
  .wish-tools>*{font-size:10px;letter-spacing:0;gap:4px}
@@ -758,8 +759,8 @@ header.pinned .tools .weibo{color:white}
  .wish-ui{top:4%}
  .wish-ui p{display:none}
  .wish-tools span{max-width:85px;line-height:1.65}
- .wish-letter{top:60%;width:85%}
- .wish-text p{font-size:14px;margin:10px 0}
+ .wish-letter{width:85%}
+ .wish-text p{font-size:14px;margin:10px 0;max-height:clamp(150px,calc(50svh - 210px),200px)}
  .wish-ui h2{margin:7px 0 3px}
  .wish-cta{margin-top:12px}
  .wish-pad{padding:25px 16px}
@@ -894,6 +895,7 @@ footer.end-scene{margin-top:-2px}
 .partner-mark svg{height:42%;max-width:57%;width:auto;filter:drop-shadow(0 1px 8px #071427)}
 .partner-mark strong{font-size:clamp(15px,1.7vw,28px);overflow-wrap:anywhere;max-width:100%}
 .partner-mark .brand-logo{position:relative;display:block;width:100%;height:83%;filter:drop-shadow(0 2px 8px #050d21)}
+.partner-scene:not(:has(.partner-mark ~ .partner-mark)) .brand-logo{max-width:118px}
 .brand-logo img,.brand-logo i{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .14s;pointer-events:none}
 .brand-logo i{mask-size:contain;mask-position:center;mask-repeat:no-repeat;background:currentColor}
 .brand-logo:has(i) img{opacity:0}
