@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const api='https://baixiaochun-pel.netlify.app/api/studio/'
-const site='https://rhiannonmorgan777.github.io'
+const site='https://clg-bxc.github.io'
 // A front-end release reuses the current public edition. Only editor
 // notifications and manual workflow dispatches fetch new CMS content.
 const frontend=process.env.GITHUB_EVENT_NAME==='push'
