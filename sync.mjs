@@ -51,6 +51,10 @@ assert(current&&source.updated&&Number.isFinite(Date.parse(source.updated)),'Mis
 for(const key of ['photos','events','clips'])assert(current[key]?.length,'Incomplete publication')
 assert(!('editors' in current||'account' in current||'previous' in current))
 if(current.matches)current.matches=current.matches.filter(v=>v.visible)
+// Crop maps use the photo URL as their key as well as in the photo list.
+for(const p of current.partners||[]){
+ if(p.frames)p.frames=Object.fromEntries(Object.entries(p.frames).filter(([url])=>p.photos.includes(url)).map(([url,frame])=>[url.replace(/^\/api\/studio\/media\//,'/media/'),frame]))
+}
 const assets=new Set()
 const json=JSON.stringify(current,(key,value)=>{
  if(typeof value!=='string')return value
@@ -88,5 +92,8 @@ const latest=await (await request(frontend?site+'/sync.json?verify='+Date.now():
 assert.equal(latest.revision||latest.updated,revision,'A newer publication superseded this build')
 const status={revision,updated:source.updated,syncedAt:frontend?source.syncedAt:new Date().toISOString(),media:assets.size}
 await fs.writeFile('out/index.html',html)
+const sky=await (await request(api+'stars')).json()
+assert(Array.isArray(sky.items)&&sky.items.every(v=>Number.isSafeInteger(v.id)&&typeof v.name==='string'&&typeof v.text==='string'&&typeof v.date==='string'&&typeof v.starred==='boolean'&&Object.keys(v).length===5),'Invalid published sky')
+await fs.writeFile('out/stars.json',JSON.stringify({time:sky.time,items:sky.items}))
 await fs.writeFile('out/sync.json',JSON.stringify(status))
 console.log('Public snapshot ready:',status.updated,assets.size,'uploaded files')
