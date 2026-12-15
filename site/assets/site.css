@@ -484,8 +484,8 @@ header .go-live{display:flex;align-items:center;gap:7px;font:bold 13px Arial;col
 .match-actions>:is(a,button){min-height:50px;border-radius:28px;border:1px solid #d5e1ff82;background:#10285073;gap:10px;justify-content:center;font-size:clamp(15px,1.12vw,19px);font-weight:bold;padding:0 1.65em;transition:.24s}
 .match-actions .primary-match{background:var(--foil);border-color:var(--foil);color:#111e39}
 .match-actions>:is(a,button):hover{transform:translateY(-3px);box-shadow:0 6px 22px #e3b86336}
-.match-actions small{position:absolute;top:calc(100% + 7px);color:#ffdf9f;font-size:12px}
-.match-actions small button{text-decoration:underline;color:white;padding:5px}
+.match-actions>small{position:absolute;top:calc(100% + 7px);color:#ffdf9f;font-size:12px}
+.match-actions>small button{text-decoration:underline;color:white;padding:5px}
 header.pinned .tools .weibo{color:white}
 @media(max-width:1260px) and (min-width:721px){.race-strip button>span:nth-child(2){flex-wrap:wrap}}
 .match-actions span{color:var(--light);font-size:14px}
@@ -504,11 +504,13 @@ header.pinned .tools .weibo{color:white}
 .race-arrows button{width:46px;height:46px;border:1px solid #d5e2ff77;display:grid;place-items:center;border-radius:50%}
 .race-arrows button:hover:not(:disabled){background:#ffffff26}
 .match-modal{margin:auto;border:1px solid #91a7dc44;padding:0;width:min(445px,93vw);max-height:90svh;background:linear-gradient(135deg,#182f59,#071327);color:white;border-radius:18px}
+.match-modal{overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.match-modal::-webkit-scrollbar{display:none}
 .match-modal.watching{width:min(890px,95vw)}
 .match-modal::backdrop{background:#030816c9;backdrop-filter:blur(10px)}
 .match-modal>div{padding:clamp(20px,3vw,34px);position:relative}
 .match-modal>div>button:first-child{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:#ffffff13;display:grid;place-items:center}
-.match-modal small{color:#ffda91;padding-right:38px;display:block}
+.match-modal small{font-size:12px;overflow-wrap:anywhere;color:#ffda91;padding-right:38px;display:block}
 .match-modal h3{margin:14px 0;font:bold 25px Arial,sans-serif}
 .match-modal p{color:#c2d4f5;font-size:13px;margin:0 0 20px}
 .feed-row{gap:12px;width:100%;padding:16px 0;border-top:1px solid #b8c5df33;overflow-wrap:anywhere}
@@ -545,7 +547,7 @@ header.pinned .tools .weibo{color:white}
  .live-on,.no-score{min-height:85px;margin:24px 0}
  .match-actions{gap:10px}
  .match-actions>:is(a,button){padding:0 .6em;flex:1;min-height:46px;font-size:14px;gap:7px}
- .match-actions small{font-size:11px}
+ .match-actions>small{font-size:11px}
  .race-bottom{margin:30px -5.3vw 0 0}
  .race-arrows{display:none}
  .race-strip button{flex:1 0 max(25%,80px);padding-top:16px}
