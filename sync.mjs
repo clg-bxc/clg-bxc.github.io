@@ -38,7 +38,7 @@ async function photo(name){
   assert(bytes.length>=12&&bytes.length<=4000000,'Unexpected media length')
   return bytes
  }
- if(frontend)return load(await request(site+'/media/'+name))
+ 
  try{
   return await load(await fetch(site+'/media/'+name,{signal:AbortSignal.timeout(9000),redirect:'error'}))
  }catch{
@@ -70,7 +70,27 @@ const json=JSON.stringify(current,(key,value)=>{
  return value
 }).replaceAll('<','\u005c'+'u003c')
 const template=await fs.readFile('index.html','utf8')
-if(frontend)assert.equal(assets.size,source.media,'Incomplete published media')
+const mainMedia=assets.size,cardArchive=source.cardArchive||[]
+if(frontend)assert.equal(mainMedia,source.mainMedia??source.media,'Incomplete published media')
+function assetPath(value){
+ const match=value.match(media)
+ assert(match,'Invalid media reference')
+ assets.add(match[1])
+ return '/media/'+match[1]
+}
+cardArchive.forEach(assetPath)
+const edits=await (await request(api+'museum')).json()
+assert(Array.isArray(edits))
+const publicEntries=edits.map(({key,rev,value,updated})=>{
+ if(value?.image)value.image=assetPath(value.image)
+ return {key,rev,value,updated}
+})
+const mdata=JSON.stringify(publicEntries).replaceAll('<','\\u003c')
+await fs.cp('site/museum','out/museum',{recursive:true})
+const gallery=await fs.readFile('site/museum/index.html','utf8')
+assert.equal(gallery.split('__BXC_MUSEUM__').length,2)
+await fs.writeFile('out/museum/index.html',gallery.replace('__BXC_MUSEUM__',()=>mdata))
+
 assert.equal(template.split('__BXC_CONTENT__').length,2)
 const html=template.replace('__BXC_CONTENT__',()=>json)
 await fs.mkdir('out/media',{recursive:true})
@@ -90,7 +110,7 @@ await Promise.all(Array.from({length:5},copy))
 const revision=source.revision||source.updated
 const latest=await (await request(frontend?site+'/sync.json?verify='+Date.now():api+'public?version=1')).json()
 assert.equal(latest.revision||latest.updated,revision,'A newer publication superseded this build')
-const status={revision,updated:source.updated,syncedAt:frontend?source.syncedAt:new Date().toISOString(),media:assets.size}
+const status={revision,updated:source.updated,syncedAt:frontend?source.syncedAt:new Date().toISOString(),media:assets.size,mainMedia,cardArchive}
 await fs.writeFile('out/index.html',html)
 const sky=await (await request(api+'stars')).json()
 assert(Array.isArray(sky.items)&&sky.items.every(v=>Number.isSafeInteger(v.id)&&typeof v.name==='string'&&typeof v.text==='string'&&typeof v.date==='string'&&typeof v.starred==='boolean'&&Object.keys(v).length===5),'Invalid published sky')
